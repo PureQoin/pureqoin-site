@@ -132,6 +132,45 @@ footer p{max-width:60ch}
 .limits b{color:var(--ink);font-weight:500}
 .out{background:#0d0d0e;color:#e8e8ea;border-radius:10px;border:1px solid #2c2e33;padding:12px 14px;font:13.5px/1.6 "Geist Mono",ui-monospace,monospace;overflow-x:auto;white-space:pre;margin:14px 0 0}
 .out .ok{color:#6fd59a}.out .no{color:#ff8a5c}.out .c{color:#8d9099}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.tabs button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tabs button span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bg);font-size:13px}
+.tabs button[aria-selected=true]{border-color:var(--ink);background:var(--ink);color:var(--panel)}
+.tabs button[aria-selected=true] span{background:#ff4f00;color:#fff}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:24px}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(21px,2vw,25px);margin-bottom:10px}
+.panel .say{color:var(--mute)}
+.panel .say b{color:var(--ink);font-weight:500}
+details{margin-top:12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+details summary{cursor:pointer;padding:12px 14px;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+details[open] summary{border-bottom:1px solid var(--rule)}
+details .in{padding:12px 14px 14px;font-size:15px;color:var(--mute)}
+details .in p{margin-bottom:10px}
+.json{font:13px/1.55 "Geist Mono",ui-monospace,monospace;background:#0d0d0e;color:#e8e8ea;border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre;margin:8px 0}
+.json .c{color:#8d9099}.json .h{color:#ff9a6b}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.pager button:disabled{opacity:.35;cursor:default}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--panel)}
+.chain>div{padding:20px 20px 16px;position:relative}
+.chain>div+div{border-left:1px solid var(--rule)}
+.chain .step{font-size:14px;font-weight:500;color:var(--acc-ink)}
+.chain h3{font-size:19px;margin:6px 0 8px}
+.chain p{font-size:15px;color:var(--mute);margin-bottom:10px}
+.chain .size{font:500 14px "Geist Mono",ui-monospace,monospace;color:var(--ink)}
+.bars{margin-top:18px;display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,8.5em);gap:6px 14px;align-items:center}
+.bar .lab{font-size:15px}
+.bar .lab small{display:block;color:var(--mute);font-size:13px}
+.bar .track{height:22px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;background:var(--ink);border-radius:4px}
+.bar.us .fill{background:#ff4f00}
+.bar .v{font:500 15px Geist,system-ui,sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,8.5em);gap:14px;font-size:13px;color:var(--mute)}
+.axis div:nth-child(2){display:flex;justify-content:space-between}
+@media(max-width:900px){.panel{grid-template-columns:minmax(0,1fr)}.chain{grid-template-columns:minmax(0,1fr)}.chain>div+div{border-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:600px){.bar,.axis{grid-template-columns:minmax(0,1fr) auto}.bar .track,.axis div:nth-child(2){grid-column:1/-1;grid-row:2}.axis div:first-child,.axis div:last-child{display:none}}
 @media(max-width:900px){.goals{grid-template-columns:minmax(0,1fr)}.split,.ghead{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.planes{grid-template-columns:minmax(0,1fr)}.planes>div+div{border-left:0;border-top:1px solid var(--rule)}}
 @media(max-width:600px){nav .links{font-size:14px;gap:2px 14px}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:300px}table{font-size:14px}th,td{padding:8px 8px 8px 0}}
@@ -142,7 +181,7 @@ footer p{max-width:60ch}
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><circle cx="15" cy="15" r="8" fill="none" stroke="var(--bg)" stroke-width="3"/><path d="M19 19l6 6" stroke="#ff4f00" stroke-width="3.5" stroke-linecap="round"/></svg>PureQoin</a>
-    <div class="links"><a href="#goal-1">1. Crypto that evolves</a><a href="#goal-2">2. Useful mining</a><a href="#goal-3">3. Instant payments</a><a href="#proof">Proof</a><a href="#start">Get started</a><a href="https://github.com/PureQoin">GitHub</a></div>
+    <div class="links"><a href="#wallet">Wallet guide</a><a href="#goal-1">1 · Crypto</a><a href="#goal-2">2 · Mining</a><a href="#goal-3">3 · Payments</a><a href="#proofs">Proofs</a><a href="#green">Green</a><a href="#start">Start</a><a href="https://github.com/PureQoin">GitHub</a></div>
   </div>
 </nav>
 
@@ -183,6 +222,112 @@ footer p{max-width:60ch}
     </div>
   </div>
 </header>
+
+<section class="band" id="wallet">
+  <div class="wrap">
+    <div class="ghead">
+      <div><span class="k">How it works for you</span><h2>Wallets and payments, step by step</h2>
+      <p>Seven steps from an empty folder to a payment that is final, anchored and recoverable. Each step has a plain explanation; open the optional views for the exact commands and what is inside.</p></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Wallet steps">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span>1</span>Create a wallet</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span>2</span>Register</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span>3</span>Receive</button>
+      <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span>4</span>Send</button>
+      <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><span>5</span>Final</button>
+      <button role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1"><span>6</span>Anchored</button>
+      <button role="tab" id="t7" aria-controls="p7" aria-selected="false" tabindex="-1"><span>7</span>Recover</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div><h3>Create a wallet: two keys, kept apart</h3>
+        <p class="say">Your wallet makes two things on your own computer. An <b>everyday key</b> (ML-DSA-44) signs your payments. A <b>recovery key</b> (SLH-DSA, hash-based) is never used day to day: print it, put it on a USB stick, keep it offline. Both are made from your computer's random number generator; nothing leaves your machine.</p>
+        <p class="say">You also get a permanent <b>account number</b>: 32 random bytes, not derived from any key, so it can survive a change of keys.</p></div>
+      <div>
+        <details><summary>Show the commands</summary><div class="in"><div class="code"><pre>pqn keygen --out alice --suites 3 --recovery-out alice-recovery</pre><button class="copy" type="button">Copy</button></div><p>Writes <code>alice/secret.key</code> (file mode 0600) and <code>alice-recovery/secret.key</code>. Move the recovery folder offline.</p></div></details>
+        <details><summary>Under the hood</summary><div class="in"><p>Everyday public key: 1,312 bytes. Recovery public key: 64 bytes. Only a hash of the recovery policy will ever go on chain:</p><div class="json">recovery = H(["recovery", [["2", <span class="h">recovery public key</span>]]])
+<span class="c">H = SHA-512 and SHA3-512 together (256 hex characters)</span></div></div></details>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div><h3>Register: put your account on the chain</h3>
+        <p class="say">Registration is free. It publishes your account number, your everyday public key and the <b>hash</b> of your recovery key, signed by your everyday key. Wait until it is final before you share your address, so nobody can claim the number first.</p></div>
+      <div>
+        <details><summary>Show the commands</summary><div class="in"><div class="code"><pre>pqn --wallet alice register --wait
+pqn --wallet alice address</pre><button class="copy" type="button">Copy</button></div></div></details>
+        <details><summary>Under the hood</summary><div class="in"><p>A real registration transaction (long values shortened):</p><div class="json">[["2","register","8deb3da5…a957","0","5","0","0",
+  [[["3","0efad310…528a"]], "027c2860…01d8"]],   <span class="c">← public key, recovery hash</span>
+ [["3","9124d7a7…2a36"]],                       <span class="c">← ML-DSA-44 signature, 2,420 bytes</span>
+ []]</div><p>7.9 KB in total. Fee: 0.</p></div></details>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div><h3>Receive: share an address or an invoice</h3>
+        <p class="say">Your address is <b>tvkt:</b> + the chain's ID + your account number + an 8-character checksum. The chain ID means a payment meant for a test network can never land on another one; the checksum catches typos. An invoice adds the amount and can be shown as a QR code.</p></div>
+      <div>
+        <details><summary>Show the commands</summary><div class="in"><div class="code"><pre>pqn --wallet alice invoice --amount 2PQN
+pqn --wallet alice balance</pre><button class="copy" type="button">Copy</button></div></div></details>
+        <details><summary>Under the hood</summary><div class="in"><div class="json">tvkt:<span class="h">&lt;chain id, 256 hex&gt;</span>:<span class="h">&lt;account, 64 hex&gt;</span>:<span class="h">&lt;checksum, 8 hex&gt;</span>
+<span class="c">checksum = first 8 hex of H(["address", chain, account])</span></div><p>Balances are read from <b>final</b> state only. A payment that is merely received by a node shows as pending, never as money.</p></div></details>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <div><h3>Send: sign a payment and hand it to any node</h3>
+        <p class="say">Your wallet writes the payment (recipient, amount, a counter called the <b>nonce</b>, an expiry and the fee of 0.00001 PQN), signs it with your everyday key and sends it to a node. The node checks the signature and passes it on. At this point it is <b>pending</b>: received, not yet settled.</p>
+        <p class="say">For large amounts you can sign on an offline computer: the online one prepares the payment, the offline one shows every field and signs.</p></div>
+      <div>
+        <details><summary>Show the commands</summary><div class="in"><div class="code"><pre>pqn --wallet alice send --to tvkt:… --amount 1.5PQN --wait
+<span class="c"># offline signing</span>
+pqn tx build-pay --from &lt;alice&gt; --to tvkt:… --amount 1.5PQN --out unsigned.tvk
+pqn --wallet alice tx sign --in unsigned.tvk --out signed.tvk --chain &lt;chain id&gt;
+pqn tx submit signed.tvk --wait</pre><button class="copy" type="button">Copy</button></div></div></details>
+        <details><summary>Under the hood</summary><div class="in"><p>The unsigned payment, then wrapped with its signature:</p><div class="json">["2","pay","8deb3da5…a957","1","10","0","1000",["abf3c478…4d3a","1500"]]
+ <span class="c">version · type · sender · nonce · expiry height · key version · fee · [recipient, amount]</span></div><p>The signature covers the chain ID too, so it cannot be replayed on another chain, and the nonce stops it being replayed on this one. About 2.7 KB signed; 1 PQN = 100,000,000 units.</p></div></details>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+      <div><h3>Final: the validators vote, usually within a second</h3>
+        <p class="say">A validator proposes a block containing your payment. Every validator re-runs it, then votes twice (prevote, precommit). When validators holding <b>more than two-thirds</b> of the stake have precommitted, the block is <b>final</b>: it can never be undone, and your wallet shows FINALIZED. The signed votes travel with the block as its proof.</p></div>
+      <div>
+        <details><summary>Show the commands</summary><div class="in"><p>With <code>--wait</code>, the send command from step 4 waits for this and prints:</p><div class="json">PENDING  &lt;txid&gt; (admitted to mempool — not final)
+{"status":"FINALIZED","finality":"final","height":7,"qc_signatures":3,…}</div><div class="code"><pre>pqn tx status &lt;txid&gt;   <span class="c"># the block and its certificate</span></pre><button class="copy" type="button">Copy</button></div></div></details>
+        <details><summary>Under the hood</summary><div class="in"><p>One of the three precommit votes in the block's certificate:</p><div class="json">["1","0","precommit","2128f867…7463","31eb8c81…9c05",
+ [["5","730a3e93…323d"]]]     <span class="c">← ML-DSA-87 signature, 4,627 bytes</span>
+ <span class="c">height · round · phase · block id · validator · signature</span></div></div></details>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
+      <div><h3>Anchored: re-certified with hash-based signatures</h3>
+        <p class="say">Every few minutes the validators sign the latest block again, this time with their <b>hash-based</b> keys. Once your block is covered, it is <b>anchored</b>: even if lattice cryptography were broken tomorrow, nobody could rewrite it. For everyday amounts final is enough; for large amounts wait for anchored.</p></div>
+      <div>
+        <details><summary>Show the commands</summary><div class="in"><div class="code"><pre>pqn wait-anchored &lt;txid&gt;</pre><button class="copy" type="button">Copy</button></div><div class="json">{"finality":"anchored","height":7}</div></div></details>
+        <details><summary>Under the hood</summary><div class="in"><p>One validator's anchor signature (two SLH-DSA signatures):</p><div class="json">["1","2128f867…7463","31eb8c81…9c05",
+ [["1","cec71353…123e"],["2","58a20e38…d7c7"]]]
+ <span class="c">anchored height · block id · validator · 49,856 + 29,792-byte signatures</span></div></div></details>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p7" aria-labelledby="t7" hidden>
+      <div><h3>Recover: lost key, or a broken signature scheme</h3>
+        <p class="say">Lose your laptop, or wake up to news that ML-DSA has been broken: take out the offline recovery key. It proves it matches the hash you registered in step 2 and authorizes new everyday keys. Your account number, address and balance stay the same; the old key stops working.</p>
+        <p class="say">No recovery key means no recovery: the chain cannot tell the owner from a thief. That is why the wallet creates one by default.</p></div>
+      <div>
+        <details><summary>Show the commands</summary><div class="in"><div class="code"><pre>pqn --wallet alice recover --recovery alice-recovery --to 3 --wait
+<span class="c"># or move to a hybrid policy: both families must sign</span>
+pqn --wallet alice recover --recovery alice-recovery --to 2,4 --wait</pre><button class="copy" type="button">Copy</button></div></div></details>
+        <details><summary>Under the hood</summary><div class="in"><div class="json">["2","recover",&lt;account&gt;,…,[<span class="h">recovery public key</span>, <span class="h">new policy</span>]]
+ <span class="c">signed by the recovery key; the new keys sign a consent</span>
+ <span class="c">check: H(["recovery", recovery key]) == hash stored at registration</span></div></div></details>
+      </div>
+    </div>
+    <div class="pager"><button type="button" id="prev" disabled>← Previous step</button><button type="button" id="next">Next step →</button></div>
+  </div>
+</section>
 
 <section class="band" id="goal-1">
   <div class="wrap">
@@ -259,6 +404,24 @@ footer p{max-width:60ch}
         <p class="limits"><b>Not shown yet.</b> Energy is modeled from CPU use, not metered. AI checks are economic, not a proof that a model ran, and they trust the verifier. Whether useful work is greener depends on what it replaces.</p>
       </div>
     </div>
+
+    <div id="green" style="margin-top:48px">
+      <h3 style="font-size:clamp(24px,2.6vw,32px)">Is it green? Energy per payment</h3>
+      <p class="say" style="color:var(--mute)">Log scale: each step to the right is ten times more energy. Bitcoin and Ethereum figures divide each network's published yearly energy by its historical yearly transactions (the whitepaper's method). PureQoin's figures are <b>modeled</b> from measured CPU use during the 1,000-payments-per-second run, not read from a meter.</p>
+      <div class="bars" role="img" aria-label="Energy per payment on a log scale: Bitcoin about 733 kWh, Ethereum about 3.35 Wh, PureQoin on four 30-watt mini-PCs about 0.00003 Wh, PureQoin on one laptop about 0.000005 Wh.">
+        <div class="bar"><div class="lab">Bitcoin<small>proof of work, published estimate</small></div><div class="track"><div class="fill" style="width:99%"></div></div><div class="v">≈ 733 kWh</div></div>
+        <div class="bar"><div class="lab">Ethereum<small>proof of stake, published estimate</small></div><div class="track"><div class="fill" style="width:54%"></div></div><div class="v">≈ 3.35 Wh</div></div>
+        <div class="bar us"><div class="lab">PureQoin, 4 × 30 W mini-PCs<small>modeled, at 1,000 payments/s</small></div><div class="track"><div class="fill" style="width:12%"></div></div><div class="v">≈ 0.00003 Wh</div></div>
+        <div class="bar us"><div class="lab">PureQoin, one laptop<small>modeled, all 4 validators</small></div><div class="track"><div class="fill" style="width:6%"></div></div><div class="v">≈ 0.000005 Wh</div></div>
+      </div>
+      <div class="axis" aria-hidden="true"><div></div><div><span>1 µWh</span><span>1 mWh</span><span>1 Wh</span><span>1 kWh</span><span>1 MWh</span></div><div></div></div>
+      <div class="grid3" style="margin-top:28px">
+        <div class="col"><span class="k">Why it uses so little</span><h3>Nobody races</h3><p>Proof of work spends energy on purpose: the more coins are worth, the more machines race to win them. PureQoin's validators only check and vote. A vote is one ML-DSA signature, about half a millisecond of one CPU core, and adding validators does not start a race.</p></div>
+        <div class="col"><span class="k">Why it stays small</span><h3>Idle means idle</h3><p>With no payments, the chain makes one small heartbeat block every 30 seconds. A node stores about 0.1 GB a day when idle and about 3.5 KB per payment, so a validator fits on an ordinary small computer. The first version needed about 23 GB a day.</p></div>
+        <div class="col"><span class="k">Why the work counts</span><h3>Energy buys an answer</h3><p>The energy spent on mining jobs produces something a sponsor asked for: a data summary, a search solution or an AI answer. Only sampled checks repeat work, about 9 % extra at a 10 % check rate. Whether that beats doing the same job elsewhere depends on the hardware and electricity used.</p></div>
+      </div>
+      <p class="limits"><b>Honest limits.</b> These comparisons do not measure equal security, decentralization or service, and our network ran at tiny scale on one machine. A real green claim needs metered machines, including idle power and networking. A wall meter on the test machine is the next measurement.</p>
+    </div>
   </div>
 </section>
 
@@ -322,6 +485,46 @@ footer p{max-width:60ch}
       </div>
       <figcaption class="cap">How finality works, as a model. A block is final as soon as three of four validators precommit. Every few minutes they re-sign the chain with hash-based keys; blocks up to that point are <i>anchored</i> (orange) and stay safe even if lattice cryptography breaks (goal 1). With one validator down the other three still finalize; with two down there is no quorum, so the chain waits instead of accepting weaker confirmations.</figcaption>
     </figure>
+  </div>
+</section>
+
+
+<section class="band" id="proofs">
+  <div class="wrap">
+    <div class="ghead">
+      <div><span class="k">Verify, don't trust</span><h2>How the proof works</h2>
+      <p>A PureQoin payment carries its own evidence. A shop, an auditor or you can check it from the chain's history alone, without trusting any node, app or company.</p></div>
+    </div>
+    <div class="chain">
+      <div><span class="step">1 · Signature</span><h3>You authorized it</h3><p>Your everyday key signed the payment, including the chain ID, a nonce and an expiry. Nobody else could have produced that signature, and it cannot be replayed.</p><span class="size">ML-DSA-44 · 2,420 B</span></div>
+      <div><span class="step">2 · Block</span><h3>Everyone ran it</h3><p>The block lists your payment and commits to the exact state after it: every balance, hashed with both SHA-512 and SHA3-512. Any node that disagrees with the result rejects the block.</p><span class="size">state root · 256 hex</span></div>
+      <div><span class="step">3 · Quorum certificate</span><h3>Two-thirds agreed</h3><p>Precommit votes from validators holding more than two-thirds of the stake, all for this exact block. Two conflicting blocks would need someone to vote twice, which is itself provable and punished.</p><span class="size">3 × ML-DSA-87 ≈ 14 KB</span></div>
+      <div><span class="step">4 · Anchor</span><h3>Hash-signed again</h3><p>A later certificate signed with hash-based keys covers the block. If lattice signatures were ever broken, this layer still proves which history is genuine.</p><span class="size">SLH-DSA, every few minutes</span></div>
+    </div>
+    <div class="split" style="margin-top:30px">
+      <div>
+        <h3>Example: a shop checks a payment</h3>
+        <ol class="steps2">
+          <li>The customer's wallet shows <b>FINALIZED</b> with the transaction ID. The shop does not take the wallet's word for it.</li>
+          <li>The shop's own node (or any public copy of the chain) returns the block and its quorum certificate for that transaction.</li>
+          <li>The shop's software checks the three precommit signatures against the validator set, re-runs the block from the previous state and compares the state root. It matches: the payment is final.</li>
+          <li>For a large sale the shop waits a few minutes until the block is <b>anchored</b> as well.</li>
+        </ol>
+        <details><summary>Show the commands</summary><div class="in"><div class="code"><pre>pqn tx status &lt;txid&gt;                       <span class="c"># block + certificate for the payment</span>
+pqn export --out chain --genesis genesis.json   <span class="c"># all blocks and certificates</span>
+pqn verify chain                              <span class="c"># replay everything in Rust</span>
+python3 -I verifier/pqn_verify.py chain       <span class="c"># replay again, independently</span></pre><button class="copy" type="button">Copy</button></div></div></details>
+      </div>
+      <div>
+        <h3>Example: proofs for useful work</h3>
+        <ol class="steps2">
+          <li><b>Data job:</b> the chain recomputes the count, sum, minimum and maximum itself. A wrong answer is refused.</li>
+          <li><b>Search job:</b> the worker submits a solution; the chain checks every clause. Finding it took 0.8 s here (harder problems take minutes); checking takes about a millisecond.</li>
+          <li><b>AI job:</b> the worker posts a deposit and its answer. For a sampled job a verifier re-scores the answer: each word must be the model's top choice. An honest answer scored a gap of exactly 0; a tampered word fell short by about 28 and the deposit was lost.</li>
+        </ol>
+        <p class="limits"><b>What the proof does not cover.</b> The AI check is statistical and trusts the verifier; it is not a cryptographic proof that a model ran. The payment proof assumes fewer than one-third of validators misbehave.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -467,6 +670,17 @@ document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",(
   draw();
 }));
 setPlay(playing); draw();
+const tabs=[...document.querySelectorAll('[role=tab]')], prevB=document.getElementById("prev"), nextB=document.getElementById("next");
+let cur=0;
+function showTab(i,focus){
+  cur=Math.max(0,Math.min(tabs.length-1,i));
+  tabs.forEach((t,k)=>{const on=k===cur;t.setAttribute("aria-selected",on?"true":"false");t.tabIndex=on?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!on;});
+  if(focus) tabs[cur].focus();
+  prevB.disabled=cur===0; nextB.disabled=cur===tabs.length-1;
+}
+tabs.forEach((t,k)=>{t.addEventListener("click",()=>showTab(k));t.addEventListener("keydown",e=>{if(e.key==="ArrowRight")showTab(cur+1,true);if(e.key==="ArrowLeft")showTab(cur-1,true);});});
+prevB.addEventListener("click",()=>showTab(cur-1));
+nextB.addEventListener("click",()=>showTab(cur+1));
 document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
   const t=b.previousElementSibling.innerText.replace(/\s+#.*$/gm,"");
   try{await navigator.clipboard.writeText(t);b.textContent="Copied";}catch(e){b.textContent="Select and copy";}
