@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PureQoin</title>
-<meta name="description" content="PureQoin (PQN) is an open research test network for a post-quantum payment chain: hash-based SLH-DSA signatures, Byzantine fault tolerant finality, zero-supply issuance, useful work and payment channels. Test networks only.">
-<meta property="og:title" content="PureQoin: a post-quantum payment chain, built in the open">
-<meta property="og:description" content="Hash-based signatures, BFT finality, zero-supply issuance. Two independent clients, one chain. Test networks only; PQN test coins have no value.">
+<meta name="description" content="PureQoin (PQN) is an open research network built around three goals: cryptocurrency that evolves with cryptography, mining that is green and has a purpose, and payments on par with instant banking. Test networks only.">
+<meta property="og:title" content="PureQoin: three goals for post-quantum money">
+<meta property="og:description" content="Survives broken cryptography, pays for useful work including AI inference, final in about a second. Built and measured in the open. Test networks only; PQN test coins have no value.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ccircle cx='15' cy='15' r='8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M19 19l6 6' stroke='%23ff4f00' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, but sober: a research project explaining itself plainly and honestly
-   IDEA a precision instrument: the ledger read off a long horizontal scale of block heights
-   PICTURE a live consensus gauge: 4 validators voting, a quorum dial, blocks ticking along the scale; knock validators offline
-   COLOUR aluminium ground, black ink, one orange pointer for "finalized now"; night #141517
+   IDEA a lab notebook with three numbered goals, each with its method, measured result and open limits
+   PICTURE the three goal panels with status and key figure; inside goal 3 a live consensus gauge
+   COLOUR aluminium ground, black ink, one orange accent for numbers and "now"; night #141517
    TYPE Geist 500/700 display + Geist text, Geist Mono for commands
-   LAYOUT title and testnet notice across the top, the instrument full width beneath, controls under it; stacks on phones */
+   LAYOUT title and notice across the top, three goal panels full width beneath; one band per goal; stacks on phones */
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1c1d20);--ink:light-dark(#0d0d0e,#ececee);--mute:light-dark(#55585e,#a3a6ad);--rule:light-dark(#c9cbcf,#33353a);--acc:#ff4f00;--acc-ink:light-dark(#c23a00,#ff7a3d);--off:light-dark(#b9bbc0,#45474d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -101,6 +101,38 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 footer{font-size:14.5px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}
 footer p{max-width:60ch}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.goal{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:22px 22px 20px;text-decoration:none;color:var(--ink)}
+.goal:hover{border-color:var(--acc)}
+.goal .n{font-size:15px;font-weight:500;color:var(--acc-ink)}
+.goal h3{font-size:clamp(22px,2.2vw,27px);margin:6px 0 10px}
+.goal p{color:var(--mute);font-size:15.5px;margin-bottom:16px}
+.goal svg{width:100%;height:84px;display:block;margin:2px 0 14px}
+.goal .fig2{margin-top:auto;border-top:1px solid var(--rule);padding-top:12px}
+.goal .fig2 b{display:block;font-size:clamp(26px,2.8vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.goal .fig2 span{font-size:14px;color:var(--mute)}
+.badge{display:inline-block;font-size:13px;font-weight:500;border-radius:999px;padding:3px 10px;margin-top:10px;border:1.5px solid currentColor}
+.badge.ok{color:light-dark(#1d6b3a,#6fd59a)}
+.badge.part{color:var(--acc-ink)}
+.ghead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:end;margin-bottom:26px}
+.ghead .k{margin-bottom:6px}
+.ghead .badge{justify-self:start}
+.ghead h2{margin:0}
+.ghead p{color:var(--mute);margin:10px 0 0;font-size:clamp(17px,1.5vw,19px)}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+.steps2{margin:0;padding-left:22px;color:var(--mute)}
+.steps2 li{margin-bottom:10px}
+.steps2 b{color:var(--ink);font-weight:500}
+.proof{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
+.proof h3{font-size:17px;margin-bottom:10px}
+.proof ul{margin:0;padding-left:20px;color:var(--mute);font-size:15.5px}
+.proof li{margin-bottom:8px}
+.proof li b{color:var(--ink);font-weight:500}
+.limits{margin-top:16px;border-left:3px solid var(--off);padding:4px 0 4px 14px;font-size:15px;color:var(--mute)}
+.limits b{color:var(--ink);font-weight:500}
+.out{background:#0d0d0e;color:#e8e8ea;border-radius:10px;border:1px solid #2c2e33;padding:12px 14px;font:13.5px/1.6 "Geist Mono",ui-monospace,monospace;overflow-x:auto;white-space:pre;margin:14px 0 0}
+.out .ok{color:#6fd59a}.out .no{color:#ff8a5c}.out .c{color:#8d9099}
+@media(max-width:900px){.goals{grid-template-columns:minmax(0,1fr)}.split,.ghead{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.planes{grid-template-columns:minmax(0,1fr)}.planes>div+div{border-left:0;border-top:1px solid var(--rule)}}
 @media(max-width:600px){nav .links{font-size:14px;gap:2px 14px}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:300px}table{font-size:14px}th,td{padding:8px 8px 8px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -110,7 +142,7 @@ footer p{max-width:60ch}
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><circle cx="15" cy="15" r="8" fill="none" stroke="var(--bg)" stroke-width="3"/><path d="M19 19l6 6" stroke="#ff4f00" stroke-width="3.5" stroke-linecap="round"/></svg>PureQoin</a>
-    <div class="links"><a href="#why">Why</a><a href="#how">How it works</a><a href="#evidence">Evidence</a><a href="#start">Get started</a><a href="#docs">Docs</a><a href="https://github.com/PureQoin">GitHub</a></div>
+    <div class="links"><a href="#goal-1">1. Crypto that evolves</a><a href="#goal-2">2. Useful mining</a><a href="#goal-3">3. Instant payments</a><a href="#proof">Proof</a><a href="#start">Get started</a><a href="https://github.com/PureQoin">GitHub</a></div>
   </div>
 </nav>
 
@@ -118,15 +150,162 @@ footer p{max-width:60ch}
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>A post-quantum payment chain, built in the open</h1>
-        <p class="lede">PureQoin (PQN) is an open research network that pays with two independent families of post-quantum signatures, finalizes payments by vote in about a second, and rewards useful work, including real AI inference, instead of a hashing race. Every coin is minted on-chain, starting from zero.</p>
+        <h1>Three goals for <span style="white-space:nowrap">post-quantum</span> money</h1>
+        <p class="lede">PureQoin (PQN) is an open research network built to test three promises that today's cryptocurrencies do not keep together. Each goal is implemented, run and measured in the open, with its limits stated next to its results.</p>
       </div>
       <div class="notice" role="note">
         <b>Test networks only</b>
         <p>Research prototype, not audited. PQN test coins have no value. There is no mainnet, no token sale and no investment offer. Run it, read it, try to break it.</p>
       </div>
     </div>
-    <div class="btns"><a class="btn solid" href="#start">Run a network on your machine</a><a class="btn" href="https://github.com/PureQoin/pureqoin">Read the source</a></div>
+    <div class="goals">
+      <a class="goal" href="#goal-1">
+        <span class="n">Goal 1</span>
+        <h3>Cryptocurrency evolves with cryptography</h3>
+        <svg viewBox="0 0 300 84" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="14" width="104" height="56" rx="8"/><rect x="168" y="14" width="124" height="56" rx="8"/></g><text x="60" y="40" text-anchor="middle" style="font-size:14px">ML-DSA</text><text x="60" y="58" text-anchor="middle" style="fill:var(--mute);font-size:12px">everyday keys</text><text x="230" y="40" text-anchor="middle" style="font-size:14px">SLH-DSA</text><text x="230" y="58" text-anchor="middle" style="fill:var(--mute);font-size:12px">recovery, anchors</text><path d="M118 42h40" stroke="#ff4f00" stroke-width="3"/><path d="M150 34l10 8-10 8" fill="none" stroke="#ff4f00" stroke-width="3"/></svg>
+        <p>If a signature scheme is ever broken, accounts survive: owners move to new keys with an offline recovery key, and the chain keeps running.</p>
+        <div class="fig2"><b>Sunset drill passed</b><span>a broken family retired mid-run, owners recovered, consensus continued</span><br><span class="badge ok">Demonstrated</span></div>
+      </a>
+      <a class="goal" href="#goal-2">
+        <span class="n">Goal 2</span>
+        <h3>Mining is green and has a purpose</h3>
+        <svg viewBox="0 0 300 84" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="12" y="20" width="80" height="46" rx="7"/><rect x="110" y="20" width="80" height="46" rx="7"/></g><rect x="208" y="20" width="80" height="46" rx="7" fill="currentColor"/><text x="52" y="48" text-anchor="middle" style="font-size:14px">data</text><text x="150" y="48" text-anchor="middle" style="font-size:14px">SAT</text><text x="248" y="48" text-anchor="middle" style="fill:var(--panel);font-size:14px">AI</text><path d="M30 76h240" stroke="#ff4f00" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/></svg>
+        <p>No hashing race. Coins are earned by work someone wants done: public data, hard search problems and AI inference, each checked before payment.</p>
+        <div class="fig2"><b>≈ 9 % check cost</b><span>spot-checking 10 % of AI jobs; cheaters lose their deposit</span><br><span class="badge part">Demonstrated · energy not yet metered</span></div>
+      </a>
+      <a class="goal" href="#goal-3">
+        <span class="n">Goal 3</span>
+        <h3>Payments on par with instant banking</h3>
+        <svg viewBox="0 0 300 84" aria-hidden="true"><line x1="10" y1="64" x2="290" y2="64" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor"><rect x="20" y="34" width="34" height="30" rx="3"/><rect x="66" y="34" width="34" height="30" rx="3"/><rect x="112" y="34" width="34" height="30" rx="3"/><rect x="158" y="34" width="34" height="30" rx="3"/></g><rect x="204" y="34" width="34" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="#ff4f00"><rect x="20" y="68" width="126" height="4" rx="2"/></g><path d="M221 8v18" stroke="#ff4f00" stroke-width="3"/><path d="M213 20l8 8 8-8" fill="none" stroke="#ff4f00" stroke-width="3"/></svg>
+        <p>A payment becomes irreversible in about a second, faster than SEPA Instant's 10-second limit, and unlike a card payment it cannot be charged back.</p>
+        <div class="fig2"><b>988 TPS · 1.46 s</b><span>finalized at 1,000 offered; p95 time to final (one machine)</span><br><span class="badge part">Shown on one machine · internet test pending</span></div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="goal-1">
+  <div class="wrap">
+    <div class="ghead">
+      <div><span class="k">Goal 1</span><h2>Cryptocurrency evolves with cryptography</h2>
+      <p>Every signature scheme rests on assumptions that may fail within a currency's lifetime. PureQoin does not bet on one: it plans for a break.</p></div>
+      <span class="badge ok">Demonstrated</span>
+    </div>
+    <div class="split">
+      <div>
+        <h3>How PureQoin does it</h3>
+        <p>Two independent families of NIST post-quantum signatures, each doing the job it is best at:</p>
+        <ol class="steps2">
+          <li><b>ML-DSA</b> (FIPS 204, lattice-based) signs everyday payments and validator votes: 2.4 KB and a quarter of a millisecond per signature.</li>
+          <li><b>SLH-DSA</b> (FIPS 205, hash-based) is large and slow but rests only on hash functions. It is used where size does not matter: an offline <b>recovery key</b> committed when you register, and an <b>anchor</b> certificate every few minutes that re-certifies the whole chain.</li>
+          <li>If a family breaks, validators holding more than two-thirds of the stake sign a <b>sunset</b> with their hash-based keys. From then on that family's signatures are refused.</li>
+          <li>Owners whose keys used the retired family prove possession of their recovery key and move to new keys. The account number never changes. If the vote keys are retired, validators vote with their hash-based keys and the chain keeps running.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="proof">
+          <h3>What has been shown (make sunset)</h3>
+          <div class="out"><span class="no">refused</span>  sunset signed by 2 of 4 validators
+<span class="ok">done</span>     ML-DSA-44 retired by 3 of 4 (hash-signed)
+<span class="no">refused</span>  everyday ML-DSA-44 payments
+<span class="ok">live</span>     hybrid account (SLH-DSA AND ML-DSA-65)
+<span class="ok">live</span>     erin: recovered with her offline key
+<span class="no">frozen</span>   gina: no recovery key
+<span class="ok">done</span>     vote keys retired; next block signed with SLH-DSA
+<span class="no">refused</span>  retiring the last hash-based suite</div>
+          <ul style="margin-top:14px">
+            <li><b>Lost keys:</b> an everyday key was deleted and the account recovered with its offline key; the lost key is refused afterwards.</li>
+            <li><b>Official test vectors</b> for both families pass in two different cryptography libraries.</li>
+          </ul>
+        </div>
+        <p class="limits"><b>Not shown yet.</b> Payments an attacker makes before a sunset stay final; between anchors, finality rests on ML-DSA alone; who may trigger a sunset is a governance question that needs independent review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="goal-2">
+  <div class="wrap">
+    <div class="ghead">
+      <div><span class="k">Goal 2</span><h2>Mining is green and has a purpose</h2>
+      <p>Bitcoin's mining burns about 138 TWh a year on a hashing race. PureQoin secures payments with a vote and pays coins for work someone actually asked for.</p></div>
+      <span class="badge part">Demonstrated · energy not yet metered</span>
+    </div>
+    <div class="split">
+      <div>
+        <h3>How PureQoin does it</h3>
+        <p>Consensus is a vote among bonded validators, so nobody races and adding validators does not multiply energy use. A sponsor escrows a reward for one reserved worker; the work is checked; the reward is paid exactly once, or refunded. Work never buys voting power.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Work</th><th>Example</th><th>How it is checked</th></tr></thead>
+          <tbody>
+            <tr><td>Data</td><td>120 months of NOAA CO₂ measurements</td><td>the chain recomputes it</td></tr>
+            <tr><td>Hard search</td><td>a 4-SAT problem with 1,500 variables</td><td>the chain checks every clause; finding takes seconds to minutes, checking about a millisecond</td></tr>
+            <tr><td>AI inference</td><td>an open model (SmolLM2) answers a prompt</td><td>a verifier re-scores a sample of answers in one pass; cheaters lose their deposit</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <div class="proof">
+          <h3>What has been shown (make mining)</h3>
+          <div class="out"><span class="ok">paid</span>     honest AI worker: +0.5 PQN, deposit returned
+<span class="no">caught</span>   cheating AI worker: lost 0.1 PQN deposit
+<span class="ok">paid</span>     SAT solution found in 0.8 s, checked by the chain
+<span class="no">refused</span>  wrong, duplicate and stolen claims</div>
+          <ul style="margin-top:14px">
+            <li><b>Checking is cheap:</b> re-scoring an answer costs about the same as producing it, so checking 10 % of jobs adds about 9 %.</li>
+            <li><b>The network itself is light:</b> four validators on one laptop drew a modeled 11–17 W, about 0.000005 Wh per payment.</li>
+          </ul>
+        </div>
+        <p class="limits"><b>Not shown yet.</b> Energy is modeled from CPU use, not metered. AI checks are economic, not a proof that a model ran, and they trust the verifier. Whether useful work is greener depends on what it replaces.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="goal-3">
+  <div class="wrap">
+    <div class="ghead">
+      <div><span class="k">Goal 3</span><h2>Payments on par with instant banking</h2>
+      <p>A customer should confirm a payment once and a merchant should know it is final. The first version of PureQoin managed about 10 payments a second; measuring that is why the design changed.</p></div>
+      <span class="badge part">Shown on one machine · internet test pending</span>
+    </div>
+    <div class="split">
+      <div>
+        <h3>How PureQoin does it</h3>
+        <ol class="steps2">
+          <li><b>Votes in half a millisecond.</b> Validators sign with ML-DSA, so a block is final as soon as two-thirds of them have voted.</li>
+          <li><b>Blocks when payments wait.</b> A new block can start half a second after the last one; an idle chain only makes a small heartbeat block.</li>
+          <li><b>Small payments.</b> About 3 KB each, so blocks can hold thousands.</li>
+          <li><b>Channels for more.</b> Two parties exchange signed balances off-chain; hash locks route payments through a hub to anyone.</li>
+        </ol>
+        <div class="scroll" style="margin-top:18px"><table>
+          <thead><tr><th>Payment</th><th class="n">Speed</th><th>Final?</th></tr></thead>
+          <tbody>
+            <tr><td>Card (Visa and others)</td><td class="n">1–3 s approval</td><td>no: settles in days, chargebacks for months</td></tr>
+            <tr><td>SEPA Instant</td><td class="n">≤ 10 s</td><td>yes</td></tr>
+            <tr><td>PureQoin (one machine)</td><td class="n">≈ 1 s (p95 1.46 s)</td><td>yes, irreversible</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <div class="proof">
+          <h3>What has been shown (make benchmark)</h3>
+          <div class="scroll"><table>
+            <thead><tr><th class="n">Offered</th><th class="n">Finalized</th><th class="n">p95 to final</th></tr></thead>
+            <tbody>
+              <tr><td class="n">100 / s</td><td class="n">99 / s</td><td class="n">0.94 s</td></tr>
+              <tr><td class="n">500 / s</td><td class="n">497 / s</td><td class="n">1.10 s</td></tr>
+              <tr><td class="n">1,000 / s</td><td class="n">988 / s</td><td class="n">1.46 s</td></tr>
+            </tbody>
+          </table></div>
+          <ul style="margin-top:14px">
+            <li><b>Channels:</b> up to 13,500 updates a second across 128 channels; routed payments about 370 a second per thread.</li>
+            <li><b>Every payment admitted</b> at each rate; 4 validators on one laptop, 60-second runs.</li>
+          </ul>
+        </div>
+        <p class="limits"><b>Not shown yet.</b> These runs used one machine and emulated networks. Real internet latency, independent hardware and multi-hour load are being measured next.</p>
+      </div>
+    </div>
 
     <figure class="inst" aria-label="Live consensus simulation" style="margin-inline:0;margin-bottom:0">
       <div class="read" aria-live="polite">
@@ -141,103 +320,22 @@ footer p{max-width:60ch}
         <div class="seg" role="group" aria-labelledby="offL"><button type="button" data-off="0" aria-pressed="true">0</button><button type="button" data-off="1" aria-pressed="false">1</button><button type="button" data-off="2" aria-pressed="false">2</button></div>
         <button type="button" class="play" id="play">Pause</button>
       </div>
-      <figcaption class="cap">A model of the rule every node enforces. Votes use fast ML-DSA signatures, so a block is final as soon as three of four precommit. Every few minutes the validators re-sign the chain with hash-based SLH-DSA keys; blocks up to that point are <i>anchored</i> (orange) and stay safe even if lattice cryptography breaks. With one validator down the other three still finalize; with two down there is no quorum, so the chain stops and waits instead of accepting weaker confirmations.</figcaption>
+      <figcaption class="cap">How finality works, as a model. A block is final as soon as three of four validators precommit. Every few minutes they re-sign the chain with hash-based keys; blocks up to that point are <i>anchored</i> (orange) and stay safe even if lattice cryptography breaks (goal 1). With one validator down the other three still finalize; with two down there is no quorum, so the chain waits instead of accepting weaker confirmations.</figcaption>
     </figure>
   </div>
-</header>
-
-<section class="band" id="why">
-  <div class="wrap">
-    <h2>What PureQoin stands for</h2>
-    <p class="lede" style="margin-top:0">The name says it: a coin that is <i>pure</i> in how it is issued and built for the <i>quantum</i> era. It is built around three goals, each tested on a running network rather than promised.</p>
-    <div class="grid3">
-      <div class="col"><span class="k">1. Cryptocurrency evolves with cryptography</span><h3>If a scheme breaks, your account survives</h3><p>Everyday keys use fast lattice signatures (ML-DSA); an offline hash-based recovery key (SLH-DSA) is committed when you register. If a signature family is ever broken, validators retire it with a hash-signed sunset, and owners move to new keys with their recovery key. Your address never changes.</p></div>
-      <div class="col"><span class="k">2. Mining is green and has a purpose</span><h3>Paid for real work, not hashing</h3><p>Consensus is a vote, so nobody races. Coins are earned by work someone wants: aggregating public data, solving hard search problems the chain checks instantly, and running open-weight AI models. Inference is spot-checked by a verifier, and cheaters lose their deposit.</p></div>
-      <div class="col"><span class="k">3. Payments on par with instant banking</span><h3>Final in about a second</h3><p>Blocks form as soon as payments wait, and a payment is irreversible once two-thirds of validators sign: faster than SEPA Instant's 10-second limit, and unlike a card payment it cannot be charged back. Payment channels add instant payments through hubs.</p></div>
-    </div>
-  </div>
 </section>
 
-<section class="band" id="how">
+<section class="band dark" id="proof">
   <div class="wrap">
-    <h2>How it works</h2>
-    <p>PureQoin has three separate planes. They pay in the same coin, but none can override the others: jobs cannot mint coins, and channels cannot spend more than was deposited on the chain. Every receipt says how settled it is: <b>conditional</b> (a channel state), <b>final</b> (an ML-DSA quorum certificate) or <b>anchored</b> (re-certified with hash-based signatures).</p>
-    <div class="planes">
-      <div>
-        <svg viewBox="0 0 300 92" aria-hidden="true"><line x1="10" y1="70" x2="290" y2="70" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor"><rect x="20" y="40" width="40" height="30" rx="3"/><rect x="80" y="40" width="40" height="30" rx="3"/><rect x="140" y="40" width="40" height="30" rx="3"/></g><rect x="200" y="40" width="40" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M220 14v20" stroke="#ff4f00" stroke-width="3"/><path d="M212 26l8 9 8-9" fill="none" stroke="#ff4f00" stroke-width="3"/><g fill="currentColor"><circle cx="40" cy="82" r="2"/><circle cx="100" cy="82" r="2"/><circle cx="160" cy="82" r="2"/></g></svg>
-        <h3>Settlement</h3><p>Validators run Tendermint-style rounds: propose, prevote, precommit, each vote an ML-DSA signature that takes half a millisecond. A block is final when validators holding more than two-thirds of the voting weight sign it. Every five minutes they also sign an SLH-DSA anchor. Every node re-executes every block.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 300 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="20" y="18" width="70" height="56" rx="6"/><path d="M38 52l10 10 24-28" stroke="#ff4f00" stroke-width="3"/></g><path d="M100 46h50" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="160" y="22" width="120" height="48" rx="6" fill="currentColor"/><text x="220" y="52" text-anchor="middle" style="fill:var(--panel);font-size:15px">data · SAT · AI</text></svg>
-        <h3>Useful work</h3><p>A sponsor escrows a reward and names a worker. Data jobs and SAT solutions are checked by the chain itself. Model inference is checked by re-scoring a sample of outputs in one pass; a worker caught cheating loses its collateral. The reward is released exactly once, or refunded.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 300 92" aria-hidden="true"><g fill="currentColor"><circle cx="40" cy="30" r="10"/><circle cx="260" cy="30" r="10"/><circle cx="40" cy="66" r="10"/><circle cx="260" cy="66" r="10"/></g><g stroke="currentColor" stroke-width="1.5"><path d="M56 30h188"/><path d="M56 66h188"/></g><g fill="#ff4f00"><circle cx="110" cy="30" r="4"/><circle cx="170" cy="30" r="4"/><circle cx="140" cy="66" r="4"/><circle cx="200" cy="66" r="4"/></g></svg>
-        <h3>Payment channels</h3><p>Two parties lock a deposit, then exchange signed balances off-chain. Hash locks route a payment through a hub to anyone. Either side can close; a stale close can be challenged, and an unresolved payment is settled on chain by revealing its secret.</p>
-      </div>
-    </div>
-
-    <div class="grid2" style="margin-top:48px">
-      <div>
-        <h3>The cryptography</h3>
-        <p>Two NIST post-quantum families, each doing the job it is best at. <b>ML-DSA</b> (FIPS 204, lattice) is small and fast: everyday payments and validator votes. <b>SLH-DSA</b> (FIPS 205, hash-based) is large and slow but rests only on hash functions: offline recovery keys and the anchors that re-certify the chain. Every ledger commitment hashes with both SHA-512 and SHA3-512.</p>
-        <p>The first version used only SLH-DSA and measured the price: 100 KB payments and 3-second blocks. Splitting the roles cut payments to about 3 KB.</p>
-        <div class="scroll"><table>
-          <thead><tr><th>Item</th><th class="n">Size</th></tr></thead>
-          <tbody>
-            <tr><td>ML-DSA-44 signature (everyday payments)</td><td class="n">2,420 bytes</td></tr>
-            <tr><td>ML-DSA-87 signature (validator votes)</td><td class="n">4,627 bytes</td></tr>
-            <tr><td>SLH-DSA-SHAKE-256s signature (recovery, anchors)</td><td class="n">29,792 bytes</td></tr>
-            <tr><td>SLH-DSA-SHA2-256f signature (anchors)</td><td class="n">49,856 bytes</td></tr>
-            <tr><td>Quorum certificate, 3 validators</td><td class="n">≈14 KB</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-      <div>
-        <h3>The money</h3>
-        <p>The test network starts with zero coins and four genesis validators of equal weight. There is no premine or founder reserve. Coins are minted by consensus time, so faster blocks do not mean more coins.</p>
-        <div class="scroll"><table>
-          <thead><tr><th>Parameter</th><th class="n">Value</th></tr></thead>
-          <tbody>
-            <tr><td>Supply at genesis</td><td class="n">0 PQN</td></tr>
-            <tr><td>Issuance</td><td class="n">1 PQN per second</td></tr>
-            <tr><td>Split: block validator / contribution pool</td><td class="n">80% / 20%</td></tr>
-            <tr><td>Halving</td><td class="n">every 365 days</td></tr>
-            <tr><td>Long-term tail issuance</td><td class="n">0.05 PQN per second</td></tr>
-            <tr><td>Transaction fee</td><td class="n">1,000 atoms</td></tr>
-            <tr><td>Divisibility</td><td class="n">1 PQN = 100,000,000 atoms</td></tr>
-          </tbody>
-        </table></div>
-        <p class="note">After the first 20-block epoch, accounts that declare validator keys and bond at least 1 PQN can join a stake-weighted set of at most 32 validators. No single validator may reach one-third of the weight.</p>
-      </div>
-    </div>
-
-    <div class="grid2" style="margin-top:40px">
-      <div>
-        <h3>What happens when the network goes down</h3>
-        <p>PureQoin chooses safety over liveness. If fewer than three of four validators can talk, no block finalizes and the chain waits. When connectivity returns, nodes catch up from their peers and continue at the same height. Two conflicting blocks can never both be final unless more than a third of validators sign both, and anyone who does that leaves evidence that gets them slashed. If a signature family is broken instead, the chain keeps running on the other one.</p>
-      </div>
-      <div>
-        <h3>Verify, don't trust</h3>
-        <p>A merchant checks settlement against the chain, not a green tick in an app. Any node can export the full history. Separate verifiers in Rust, Go and Python each replay that history from genesis and recompute every signature and state root.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band dark" id="evidence">
-  <div class="wrap">
-    <h2>What has been shown so far</h2>
-    <p style="color:var(--mute)">From the reference implementation and the evidence in its repository. All of it ran on one machine with separate processes, not independent operators. The results are self-assessed; no third party has audited them.</p>
+    <h2>How the goals were checked</h2>
+    <p style="color:var(--mute)">Claims are only as good as the checks behind them. Everything ran on one machine with separate processes, not independent operators, and the results are self-assessed; no third party has audited them yet.</p>
     <div class="facts">
-      <div><b>988 TPS</b>finalized at 1,000 offered, all 60,000 payments admitted, p95 time to final 1.46 s (4 validators, one laptop, 60 s runs).</div>
-      <div><b>2 clients</b>Rust and Go, written separately from the specification, run one chain together. Every block's quorum certificate carried votes from both, and hash-based anchor certificates were signed across both.</div>
-      <div><b>2 families</b>Official NIST test vectors for ML-DSA and SLH-DSA pass in two different cryptography libraries.</div>
-      <div><b>1 sunset drill</b>A signature family was retired mid-run: owners recovered with offline keys, and consensus continued on hash-based signatures.</div>
-      <div><b>AI work</b>A real open model answered prompts. An honest worker was paid; a cheating worker was caught by a spot check and lost its deposit.</div>
+      <div><b>3 code paths</b>A Rust client, a Go client and a Python verifier, the last two written from the documents only. All three agree on every test chain.</div>
+      <div><b>2 clients</b>Rust and Go validators run one chain together; every block's quorum certificate carried votes from both.</div>
+      <div><b>5 flaws fixed</b>The independent teams found five real design problems while implementing; each was fixed in the specification.</div>
       <div><b>10 of 10</b>fault scenarios pass: crashes, partitions, forged certificates, malformed traffic and double-signing caught as evidence.</div>
     </div>
-    <p class="note">The first version used only hash-based signatures and measured about 10 payments per second on a realistic link, with 3-second blocks; that measurement is why the design changed. Results above come from one machine with emulated networks and modeled, not metered, energy. A longer benchmark with up to 32 validators and emulated internet latency is running.</p>
+    <p class="note">Coins start at zero and are minted at 1 PQN per second of consensus time (80 % to validators, 20 % to a contribution pool, halving yearly). There is no premine, founder reserve or sale.</p>
   </div>
 </section>
 
@@ -245,32 +343,26 @@ footer p{max-width:60ch}
   <div class="wrap">
     <div class="grid2">
       <div>
-        <h2>Get started</h2>
-        <p>The quickest way in is to run a whole network on your own computer: four validators, each a separate process with its own keys.</p>
+        <h2>Check the goals yourself</h2>
+        <p>Run a whole network on your own computer: four validators, each a separate process with its own keys. One command per goal.</p>
         <h3 style="margin-top:28px">You need</h3>
         <ul style="color:var(--mute);padding-left:20px;margin:0">
           <li>Rust via <code>rustup</code> (the repository pins the toolchain)</li>
           <li>OpenSSL 3.5 or newer, which includes ML-DSA and SLH-DSA. On macOS run <code>brew install openssl@3</code>; on Linux set <code>OPENSSL_DIR</code>.</li>
           <li>Python 3.10 or newer, <code>make</code> and <code>curl</code></li>
-          <li>For the AI inference job: a small open model (SmolLM2-135M, about 270 MB; see <code>docs/USEFUL-WORK.md</code>)</li>
+          <li>For the AI job: a small open model (SmolLM2-135M, about 270 MB; see <code>docs/USEFUL-WORK.md</code>)</li>
           <li>Optional: Go 1.26 to run the second client</li>
         </ul>
-        <p class="note">Check that OpenSSL supports both families with <code>openssl list -signature-algorithms | grep -E "ML-DSA|SLH"</code>.</p>
       </div>
       <ol class="steps">
-        <li><span class="d">1</span><div><h3>Build</h3><div class="code"><pre>git clone https://github.com/PureQoin/pureqoin
+        <li><span class="d">0</span><div><h3>Build and start four validators</h3><div class="code"><pre>git clone https://github.com/PureQoin/pureqoin
 cd pureqoin
-make build</pre><button class="copy" type="button">Copy</button></div></div></li>
-        <li><span class="d">2</span><div><h3>Create a genesis and start four validators</h3><p>Each validator gets an ML-DSA vote key and SLH-DSA anchor keys; they feed a fresh, zero-supply genesis.</p><div class="code"><pre>make bootstrap
-make devnet</pre><button class="copy" type="button">Copy</button></div></div></li>
-        <li><span class="d">3</span><div><h3>Watch the first coins appear</h3><p>Supply grows from 0 at 1 PQN per second. Then an account with a recovery key is registered, a payment becomes final within a block and anchored a few seconds later. Open the explorer at <code>http://127.0.0.1:27600/</code>.</p><div class="code"><pre>make demo</pre><button class="copy" type="button">Copy</button></div></div></li>
-        <li><span class="d">4</span><div><h3>Try the rest</h3><div class="code"><pre>make mining   <span class="c"># data, SAT and AI inference jobs</span>
-make upgrade  <span class="c"># key rotation, lost-key recovery</span>
-make sunset   <span class="c"># retire a broken signature family</span>
-make scale    <span class="c"># channels and routed payments</span>
-make verify   <span class="c"># replay the chain with 2 verifiers</span>
-make interop  <span class="c"># 2 Rust + 2 Go validators, one chain</span>
-make devnet-stop</pre><button class="copy" type="button">Copy</button></div></div></li>
+make build bootstrap devnet</pre><button class="copy" type="button">Copy</button></div></div></li>
+        <li><span class="d">1</span><div><h3>Goal 1: break a signature family</h3><p>Retire ML-DSA-44 mid-run, recover an account, keep consensus going on hash-based keys.</p><div class="code"><pre>make upgrade   <span class="c"># rotation and lost-key recovery</span>
+make sunset    <span class="c"># retire a broken family</span></pre><button class="copy" type="button">Copy</button></div></div></li>
+        <li><span class="d">2</span><div><h3>Goal 2: earn by useful work</h3><p>Data, a SAT search and an AI inference job; an honest worker is paid and a cheater is caught.</p><div class="code"><pre>make mining</pre><button class="copy" type="button">Copy</button></div></div></li>
+        <li><span class="d">3</span><div><h3>Goal 3: measure finality</h3><p>A payment that is final, then anchored; channels; your own throughput numbers.</p><div class="code"><pre>make demo scale
+RUN_ID=mine VALS=4 WANS=0/0 RATES="100 1000" DUR=60 make benchmark</pre><button class="copy" type="button">Copy</button></div></div></li>
       </ol>
     </div>
   </div>
@@ -279,15 +371,15 @@ make devnet-stop</pre><button class="copy" type="button">Copy</button></div></di
 <section class="band" id="docs">
   <div class="wrap">
     <h2>Read further</h2>
-    <p>The protocol text is frozen and versioned (TVK/1 1.0.0-rc1). Wherever the text was ambiguous, the implementation records its reading as a proposed erratum, so another team can disagree in writing.</p>
+    <p>The protocol text is versioned (TVK/2 2.0.0-rc1; the first version, TVK/1, is preserved). Wherever the text was ambiguous, the reading is recorded as a proposed erratum, so another team can disagree in writing.</p>
     <div class="docs">
-      <a href="https://github.com/PureQoin/pureqoin/blob/main/docs/WHITEPAPER.md"><b>Whitepaper</b><span>Design, trade-offs, energy and economics</span></a>
+      <a href="https://github.com/PureQoin/pureqoin/blob/main/docs/WHITEPAPER.md"><b>Whitepaper</b><span>The three goals, the design and its trade-offs</span></a>
+      <a href="https://github.com/PureQoin/pureqoin/blob/main/RESULTS.md"><b>Results</b><span>Each goal's verdict, tests, benchmarks and scorecard</span></a>
       <a href="https://github.com/PureQoin/pureqoin/blob/main/docs/PROTOCOL-TVK2.md"><b>Protocol (TVK/2)</b><span>The normative rules every client follows</span></a>
       <a href="https://github.com/PureQoin/pureqoin/blob/main/docs/USEFUL-WORK.md"><b>Useful work</b><span>Data, SAT and AI inference jobs, and how they are checked</span></a>
-      <a href="https://github.com/PureQoin/pureqoin/blob/main/docs/ARCHITECTURE.md"><b>Architecture</b><span>How the reference node is put together</span></a>
-      <a href="https://github.com/PureQoin/pureqoin/blob/main/RESULTS.md"><b>Results</b><span>Tests, benchmarks and the scorecard</span></a>
       <a href="https://github.com/PureQoin/pureqoin/blob/main/SECURITY.md"><b>Security</b><span>Threat model and known limits</span></a>
       <a href="https://github.com/PureQoin/pureqoin/blob/main/DECISIONS.md"><b>Decisions and errata</b><span>Every place the spec needed a reading</span></a>
+      <a href="https://github.com/PureQoin/pureqoin/blob/main/docs/ARCHITECTURE.md"><b>Architecture</b><span>How the reference node is put together</span></a>
       <a href="https://github.com/PureQoin/pureqoin-go"><b>Go client</b><span>The second, independent implementation</span></a>
       <a href="https://github.com/60-Dev-Minutes/ep003-pureqoin"><b>Episode walkthrough</b><span>60 Dev Minutes, episode 3, with worked examples</span></a>
     </div>
@@ -296,7 +388,7 @@ make devnet-stop</pre><button class="copy" type="button">Copy</button></div></di
 
 <footer class="band dark">
   <div class="wrap">
-    <p><b style="color:#ececee">PureQoin</b> is open source under the Apache-2.0 licence. Test networks only: no real funds, no mainnet, no token sale and no production use. PQN test coins have no value. TVK/1 is the protocol identifier; PureQoin and PQN are display names.</p>
+    <p><b style="color:#ececee">PureQoin</b> is open source under the Apache-2.0 licence. Test networks only: no real funds, no mainnet, no token sale and no production use. PQN test coins have no value. TVK/2 is the protocol identifier; PureQoin and PQN are display names.</p>
     <p><a href="https://github.com/PureQoin">github.com/PureQoin</a><br>Issues and questions go in the repositories' issue trackers.</p>
   </div>
 </footer>
