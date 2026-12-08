@@ -115,6 +115,8 @@ footer p{max-width:60ch}
 .badge{display:inline-block;font-size:13px;font-weight:500;border-radius:999px;padding:3px 10px;margin-top:10px;border:1.5px solid currentColor}
 .badge.ok{color:light-dark(#1d6b3a,#6fd59a)}
 .badge.part{color:var(--acc-ink)}
+.promo{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--rule);background:#141517}
+.transcript p{margin:10px 14px;color:var(--mute)}.transcript b{color:var(--ink)}
 .ghead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:end;margin-bottom:26px}
 .ghead .k{margin-bottom:6px}
 .ghead .badge{justify-self:start}
@@ -182,7 +184,7 @@ details .in p{margin-bottom:10px}
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><circle cx="15" cy="15" r="8" fill="none" stroke="var(--bg)" stroke-width="3"/><path d="M19 19l6 6" stroke="#ff4f00" stroke-width="3.5" stroke-linecap="round"/></svg>PureQoin</a>
-    <div class="links"><a href="#wallet">Wallet guide</a><a href="#goal-1">1 · Crypto</a><a href="#goal-2">2 · Mining</a><a href="#goal-3">3 · Payments</a><a href="#proofs">Proofs</a><a href="#green">Green</a><a href="#start">Start</a><a href="https://github.com/PureQoin">GitHub</a></div>
+    <div class="links"><a href="#video">Video</a><a href="#wallet">Wallet guide</a><a href="#goal-1">1 · Crypto</a><a href="#goal-2">2 · Mining</a><a href="#goal-3">3 · Payments</a><a href="#proofs">Proofs</a><a href="#green">Green</a><a href="#start">Start</a><a href="https://github.com/PureQoin">GitHub</a></div>
   </div>
 </nav>
 
@@ -223,6 +225,28 @@ details .in p{margin-bottom:10px}
     </div>
   </div>
 </header>
+
+<section class="band" id="video">
+  <div class="wrap">
+    <div class="ghead">
+      <div><span class="k">In 80 seconds</span><h2>What we are building, and where we are</h2>
+      <p class="lede">The three goals, what each one has shown so far, and what comes next. No sound needed. Every number in it comes from the published results.</p></div>
+    </div>
+    <video class="promo" controls preload="none" playsinline width="1920" height="1080" poster="/media/pureqoin-promo-poster.jpg" aria-describedby="video-transcript">
+      <source src="/media/pureqoin-promo.mp4" type="video/mp4">
+      <a href="/media/pureqoin-promo.mp4">Download the video (MP4, 2.6 MB)</a>
+    </video>
+    <details class="transcript" id="video-transcript"><summary>Read the video as text</summary>
+      <p><b>The problem.</b> Every crypto coin is protected by a digital signature. A large quantum computer could forge it: Shor's algorithm breaks the elliptic-curve signatures used by Bitcoin and Ethereum.</p>
+      <p><b>PureQoin:</b> post-quantum money you can check yourself, built around three goals.</p>
+      <p><b>Goal 1, cryptography that can evolve.</b> Two independent signature families from the new NIST standards: ML-DSA (FIPS 204, lattice-based) for everyday payments and votes, and SLH-DSA (FIPS 205, hash-based, two families) for recovery keys and anchors. If one family is broken, validators retire it by vote (a sunset) and accounts move on with their hash-based keys, without a hard fork. Status: demonstrated in a sunset drill on the test network; the Rust and Go clients and a Python verifier agree.</p>
+      <p><b>Goal 2, mining with a purpose, and green.</b> No hash race: rewards pay for work people need, such as AI inference and hard search problems, and checking the work costs a fraction of doing it (0.42 s versus 1.9 s for a 135-million-parameter model). Energy per payment, log scale: Bitcoin about 733 kWh and Ethereum about 3.35 Wh (published estimates); PureQoin about 0.00003 Wh, modelled for four 30 W validators. Status: working on the test network; the PureQoin energy figure is modelled and metered measurement is next.</p>
+      <p><b>Goal 3, final in seconds, like a bank transfer.</b> Validators sign every block; three of four signatures make it final, with no waiting for confirmations. Measured: 998 payments per second with 95 % final within 1.6 s (four validators on one machine); 997 per second with 95 % within 2.3 s at 80 ms simulated distance between validators; 100 per second with 95 % within 2.4 s on four free one-core cloud servers. Status: proven at small scale; higher loads on small servers are being tuned.</p>
+      <p><b>Where we are.</b> Done: the TVK/2 protocol, two independent clients and a verifier, benchmarks on real cloud servers. Next: a public test network with explorer and faucet that anyone can join, verify and break. Later: outside validators, an independent security audit, and a mainnet only after audit and legal review.</p>
+      <p>Research test network. Test PQN has no value. There is no token sale.</p>
+    </details>
+  </div>
+</section>
 
 <section class="band" id="wallet">
   <div class="wrap">
