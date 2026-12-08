@@ -37,3 +37,8 @@ Figures on the page come from the reference implementation's `RESULTS.md` and
 shown so far" section from `RESULTS.md`, not from memory.
 
 License: Apache-2.0.
+
+## Brand
+
+Logo, mark, favicon, colours and type: [`public/brand/BRAND.md`](public/brand/BRAND.md)
+(served at https://pureqoin.com/brand/). Rebuild with `tools/make_brand.py`.
