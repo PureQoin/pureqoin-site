@@ -18,7 +18,7 @@
    PICTURE the three goal panels with status and key figure; inside goal 3 a live consensus gauge
    COLOUR aluminium ground, black ink, one orange accent for numbers and "now"; night #141517
    TYPE Geist 500/700 display + Geist text, Geist Mono for commands
-   LAYOUT dark hero = the 80 s video, sized to fit the first screen; then title, notice and three goal panels; one band per goal; stacks on phones */
+   LAYOUT dark hero = the 80 s video, sized to fit the first screen; then title, notice and three goal panels; one band per goal; FAQ + glossary before Read further; stacks on phones */
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1c1d20);--ink:light-dark(#0d0d0e,#ececee);--mute:light-dark(#55585e,#a3a6ad);--rule:light-dark(#c9cbcf,#33353a);--acc:#ff4f00;--acc-ink:light-dark(#c23a00,#ff7a3d);--off:light-dark(#b9bbc0,#45474d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -192,6 +192,15 @@ details .in p{margin-bottom:10px}
 .axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,8.5em);gap:14px;font-size:13px;color:var(--mute)}
 .axis div:nth-child(2){display:flex;justify-content:space-between}
 @media(max-width:900px){.panel{grid-template-columns:minmax(0,1fr)}.chain{grid-template-columns:minmax(0,1fr)}.chain>div+div{border-left:0;border-top:1px solid var(--rule)}}
+.faq{display:grid;gap:10px;margin-top:24px}
+.faq details{margin-top:0;background:var(--panel)}
+.faq details summary{font-size:16px}
+.faq details .in p:last-child{margin-bottom:0}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:0 40px;margin:22px 0 0}
+.gloss div{padding:12px 0;border-bottom:1px solid var(--rule)}
+.gloss dt{font-weight:500}
+.gloss dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.gloss :target{background:light-dark(#fff1e8,#2a1d15);outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
 @media(max-width:600px){.bar,.axis{grid-template-columns:minmax(0,1fr) auto}.bar .track,.axis div:nth-child(2){grid-column:1/-1;grid-row:2}.axis div:first-child,.axis div:last-child{display:none}}
 @media(max-width:900px){.goals{grid-template-columns:minmax(0,1fr)}.split,.ghead{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.planes{grid-template-columns:minmax(0,1fr)}.planes>div+div{border-left:0;border-top:1px solid var(--rule)}}
@@ -203,7 +212,7 @@ details .in p{margin-bottom:10px}
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><circle cx="15" cy="15" r="8" fill="none" stroke="var(--bg)" stroke-width="3"/><path d="M19 19l6 6" stroke="#ff4f00" stroke-width="3.5" stroke-linecap="round"/></svg>PureQoin</a>
-    <div class="links"><a href="#goals">Goals</a><a href="#wallet">Wallet guide</a><a href="#goal-1">1 · Crypto</a><a href="#goal-2">2 · Mining</a><a href="#goal-3">3 · Payments</a><a href="#proofs">Proofs</a><a href="#green">Green</a><a href="#start">Start</a><a href="https://github.com/PureQoin">GitHub</a></div>
+    <div class="links"><a href="#goals">Goals</a><a href="#wallet">Wallet guide</a><a href="#goal-1">1 · Crypto</a><a href="#goal-2">2 · Mining</a><a href="#goal-3">3 · Payments</a><a href="#proofs">Proofs</a><a href="#green">Green</a><a href="#start">Start</a><a href="#faq">FAQ</a><a href="https://github.com/PureQoin">GitHub</a></div>
   </div>
 </nav>
 
@@ -268,7 +277,7 @@ details .in p{margin-bottom:10px}
         <h3>Payments on par with instant banking</h3>
         <svg viewBox="0 0 300 84" aria-hidden="true"><line x1="10" y1="64" x2="290" y2="64" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor"><rect x="20" y="34" width="34" height="30" rx="3"/><rect x="66" y="34" width="34" height="30" rx="3"/><rect x="112" y="34" width="34" height="30" rx="3"/><rect x="158" y="34" width="34" height="30" rx="3"/></g><rect x="204" y="34" width="34" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="#ff4f00"><rect x="20" y="68" width="126" height="4" rx="2"/></g><path d="M221 8v18" stroke="#ff4f00" stroke-width="3"/><path d="M213 20l8 8 8-8" fill="none" stroke="#ff4f00" stroke-width="3"/></svg>
         <p>A payment becomes irreversible in about a second, faster than SEPA Instant's 10-second limit, and unlike a card payment it cannot be charged back.</p>
-        <div class="fig2"><b>988 TPS · 1.46 s</b><span>finalized at 1,000 offered; p95 time to final (one machine)</span><br><span class="badge part">Shown on one machine · internet test pending</span></div>
+        <div class="fig2"><b>988 <abbr title="transactions per second">TPS</abbr> · 1.46 s</b><span>finalized at 1,000 offered; <abbr title="95th percentile: 95 % of payments were final within this time">p95</abbr> time to final (one machine)</span><br><span class="badge part">Shown on one machine · internet test pending</span></div>
       </a>
     </div>
   </div>
@@ -618,6 +627,66 @@ make sunset    <span class="c"># retire a broken family</span></pre><button clas
         <li><span class="d">3</span><div><h3>Goal 3: measure finality</h3><p>A payment that is final, then anchored; channels; your own throughput numbers.</p><div class="code"><pre>make demo scale
 RUN_ID=mine VALS=4 WANS=0/0 RATES="100 1000" DUR=60 make benchmark</pre><button class="copy" type="button">Copy</button></div></div></li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <span class="k">Questions</span><h2>Frequently asked</h2>
+        <p style="color:var(--mute)">Short, plain answers. The <a href="#glossary">glossary</a> below explains the abbreviations used on this page.</p>
+      </div>
+      <div class="faq">
+      <details><summary>Is PQN worth anything? Can I buy it?</summary><div class="in"><p>No. PureQoin runs on test networks only. PQN test coins have no value, and there is no mainnet, no token sale and no investment offer. If anyone offers to sell you PQN, it is not from this project.</p></div></details>
+      <details><summary>Why does money need to be post-quantum?</summary><div class="in"><p>Bitcoin and Ethereum accounts are protected by elliptic-curve signatures. A large enough quantum computer running Shor's algorithm could forge them and spend other people's coins. NIST has published replacement signature standards. PureQoin uses two of them, ML-DSA and SLH-DSA, which rest on different mathematics, so one being broken does not break the other.</p></div></details>
+      <details><summary>What happens if one of the signature schemes is broken?</summary><div class="in"><p>The validators retire it with a <a href="#g-sunset">sunset</a> vote signed with the other family. Owners then move their coins using the recovery key they created with their wallet, and consensus continues on the surviving signatures. No hard fork is needed. Accounts without a recovery key are frozen rather than left open to forgery. This was run end to end in the sunset drill (<code>make sunset</code>).</p></div></details>
+      <details><summary>Is PureQoin decentralized?</summary><div class="in"><p>Not yet. The design is meant to run with independent validators, but every validator so far has been run by the project: on one computer, and on four free cloud servers in one data centre. Outside validators are the next step.</p></div></details>
+      <details><summary>Is it really green?</summary><div class="in"><p>There is no mining race, so the energy use is small by design: validators check payments and sign votes. The numbers on this page are modeled from measured CPU time and an assumed power draw. They are not metered at the wall socket yet.</p></div></details>
+      <details><summary>How fast is it, really?</summary><div class="in"><p>On one machine with four validators, 988 of 1,000 offered payments per second were finalized, 95 % of them within 1.46 seconds. That is one laptop with simulated network delays. Runs on four separate free cloud servers are under way, and their results will be published in <a href="https://github.com/PureQoin/pureqoin/blob/main/RESULTS.md">RESULTS.md</a>.</p></div></details>
+      <details><summary>What is useful work, and who pays for it?</summary><div class="in"><p>Instead of racing to solve pointless puzzles, workers earn PQN by doing jobs that a sponsor posts and funds: summarising public data, solving a hard search problem (<a href="#g-sat">SAT</a>) or running a small open AI model. Each answer is checked before payment, and a worker who cheats loses its deposit.</p></div></details>
+      <details><summary>Has it been audited?</summary><div class="in"><p>No. The results are self-assessed. Two clients written independently, in Rust and Go, and a third Python verifier agree on every test chain, and official NIST test vectors pass. That is not a security audit.</p></div></details>
+      <details><summary>Who built it?</summary><div class="in"><p>PureQoin was built with Claude, an AI model, from a whitepaper and a protocol specification, as episode 3 of <a href="https://github.com/60-Dev-Minutes/ep003-pureqoin">60 Dev Minutes</a>. The Go client and the Python verifier were written by separate AI agents from the documents only, without seeing the Rust code. Every step and every mistake is recorded in the repositories.</p></div></details>
+      <details><summary>Can I run a validator or try to break it?</summary><div class="in"><p>Yes, please. Start with <a href="#start">Check the goals yourself</a> to run a whole network locally. To join the public test network or report a problem, open an issue on <a href="https://github.com/PureQoin/pureqoin/issues">GitHub</a>.</p></div></details>
+      </div>
+    </div>
+    <div id="glossary" style="margin-top:56px">
+      <span class="k">Glossary</span><h2>Terms and abbreviations</h2>
+      <dl class="gloss">
+      <div id="g-anchor"><dt>Anchor</dt><dd>A later certificate, signed with hash-based SLH-DSA keys, that re-certifies a stretch of finalized blocks every few minutes. If lattice signatures were ever broken, anchors still prove which history is genuine.</dd></div>
+      <div id="g-atom"><dt>Atom</dt><dd>The smallest unit of PQN. 1 PQN = 100,000,000 atoms.</dd></div>
+      <div id="g-bft"><dt>BFT (Byzantine fault tolerance)</dt><dd>Consensus that stays correct even if some validators crash or lie. PureQoin tolerates fewer than one third of the stake misbehaving.</dd></div>
+      <div id="g-channel"><dt>Channel (payment channel)</dt><dd>Two parties lock funds on chain, then exchange signed balance updates privately and settle once. Hash locks let a payment route through a hub to someone else.</dd></div>
+      <div id="g-collateral"><dt>Collateral</dt><dd>A deposit a worker puts up before taking a useful-work job. It is lost if a check catches a wrong answer.</dd></div>
+      <div id="g-errata"><dt>Erratum (errata)</dt><dd>A recorded correction or reading of the protocol text where it was ambiguous or wrong, listed in DECISIONS.md.</dd></div>
+      <div id="g-final"><dt>Final, finality</dt><dd>A payment is final once validators holding more than two-thirds of the stake have signed its block. It can then never be reversed, unlike a card payment.</dd></div>
+      <div id="g-fips"><dt>FIPS 204 and FIPS 205</dt><dd>The US federal standards published by NIST in 2024 that define ML-DSA and SLH-DSA.</dd></div>
+      <div id="g-heartbeat"><dt>Heartbeat block</dt><dd>The small empty block the chain makes every 30 seconds when there are no payments, so idle nodes stay small.</dd></div>
+      <div id="g-inference"><dt>Inference</dt><dd>Running a trained AI model to produce an answer. PureQoin's AI jobs use SmolLM2-135M, a small open-weight model.</dd></div>
+      <div id="g-mldsa"><dt>ML-DSA</dt><dd>Module-Lattice Digital Signature Algorithm (FIPS 204). Fast, lattice-based post-quantum signatures used for everyday payments and validator votes. The number after it (44, 65, 87) is the security level: higher is stronger, with larger signatures.</dd></div>
+      <div id="g-nist"><dt>NIST</dt><dd>The US National Institute of Standards and Technology, which ran the competition that chose the post-quantum standards.</dd></div>
+      <div id="g-nonce"><dt>Nonce</dt><dd>A counter in every payment, so the same signed payment cannot be submitted twice.</dd></div>
+      <div id="g-p95"><dt>p95</dt><dd>95th percentile: 95 % of payments were final within this time. It is stricter than an average because it includes the slow ones.</dd></div>
+      <div id="g-pq"><dt>Post-quantum</dt><dd>Cryptography designed to stay secure against attackers with large quantum computers.</dd></div>
+      <div id="g-pqn"><dt>PQN</dt><dd>PureQoin's ticker, its short display name. Test PQN has no value.</dd></div>
+      <div id="g-qc"><dt>Quorum certificate</dt><dd>The bundle of validator votes, from more than two-thirds of the stake, that proves a block is final.</dd></div>
+      <div id="g-recovery"><dt>Recovery key</dt><dd>A second, hash-based SLH-DSA key made with your wallet and kept offline. It lets you move your coins if your everyday key is lost or its signature scheme is broken.</dd></div>
+      <div id="g-rtt"><dt>RTT (round-trip time)</dt><dd>How long a message takes to reach another computer and come back. Benchmarks add 20, 80 or 150 ms to imitate validators in different cities and continents.</dd></div>
+      <div id="g-sat"><dt>SAT</dt><dd>The Boolean satisfiability problem: finding values that make a logic formula true. Answers are hard to find but quick to check, which makes it a good useful-work job.</dd></div>
+      <div id="g-sepa"><dt>SEPA Instant</dt><dd>The European instant bank transfer scheme, which must complete within 10 seconds. PureQoin's speed goal is measured against it.</dd></div>
+      <div id="g-sha"><dt>SHA-512 and SHA3-512</dt><dd>Two standard hash functions from different design families. PureQoin computes both for every state root, so a weakness in one is not enough.</dd></div>
+      <div id="g-shor"><dt>Shor's algorithm</dt><dd>A quantum algorithm that can break the elliptic-curve and RSA signatures used by most cryptocurrencies today, given a large enough quantum computer.</dd></div>
+      <div id="g-slhdsa"><dt>SLH-DSA</dt><dd>Stateless Hash-based Digital Signature Algorithm (FIPS 205). Conservative post-quantum signatures that rely only on hash functions. They are slower and larger, so PureQoin uses them for recovery keys, anchors and emergencies.</dd></div>
+      <div id="g-stake"><dt>Stake</dt><dd>PQN a validator locks up. Votes are weighted by stake, and a validator caught signing two conflicting blocks loses some of it.</dd></div>
+      <div id="g-sunset"><dt>Sunset</dt><dd>Retiring a broken signature family by a vote signed with the other family. After a sunset, signatures from the retired family are no longer accepted.</dd></div>
+      <div id="g-testnet"><dt>Testnet, devnet</dt><dd>A network for testing only, whose coins have no value. A devnet runs entirely on one computer.</dd></div>
+      <div id="g-tps"><dt>TPS</dt><dd>Transactions per second: how many payments the network finalizes each second.</dd></div>
+      <div id="g-tvk"><dt>TVK/1, TVK/2</dt><dd>The protocol's identifier and version. TVK/1 was the first version, which used hash-based signatures only and turned out too slow and too large. TVK/2 is the current version, with ML-DSA for everyday use and SLH-DSA as the safety net. PureQoin and PQN are display names on top of it.</dd></div>
+      <div id="g-useful"><dt>Useful work</dt><dd>Jobs that sponsors fund and workers do to earn PQN, such as data summaries, SAT searches and AI inference, in place of a hashing race.</dd></div>
+      <div id="g-validator"><dt>Validator</dt><dd>A node that checks every block and signs votes on it. Four validators were used in the tests; three of four make a block final.</dd></div>
+      <div id="g-wan"><dt>WAN</dt><dd>Wide-area network, meaning the internet between distant computers, as opposed to one machine or one data centre.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
