@@ -3,32 +3,48 @@
 Static landing page for [PureQoin](https://github.com/PureQoin/pureqoin): what it is,
 what it stands for, how it works, and how to run a local test network.
 One self-contained `public/index.html` (no build step, no JavaScript dependencies,
-fonts from Google Fonts) plus Cloudflare Pages security headers in `public/_headers`.
+fonts from Google Fonts) plus security headers in `public/_headers`, served by a
+small Cloudflare Worker (`src/worker.js`) that also runs the newsletter signup.
 
 > Test networks only. PQN test coins have no value; no mainnet, no token sale.
 
 ## Preview locally
 
+Static page only:
+
 ```sh
 python3 -m http.server -d public 8080   # open http://127.0.0.1:8080
 ```
 
-## Deploy to Cloudflare Pages
+With the Worker and newsletter (local D1, Turnstile test keys):
 
-Option A, Git integration (recommended): Cloudflare dashboard → Workers & Pages →
-Create → Pages → Connect to Git → `PureQoin/pureqoin-site`. Framework preset *None*,
-build command empty, build output directory `public`. Then Custom domains →
-add `pureqoin.com` (and `www.pureqoin.com`); DNS records are created automatically
-because the zone is on Cloudflare.
+```sh
+printf 'TURNSTILE_SECRET=1x0000000000000000000000000000000AA\n' > .dev.vars
+npx wrangler d1 migrations apply pureqoin-newsletter --local
+npx wrangler dev                          # open http://localhost:8787
+```
 
-Option B, direct upload:
+## Deploy
+
+The site is a Cloudflare Worker with static assets (not Pages), configured in
+`wrangler.jsonc` with the custom domain `pureqoin.com`.
 
 ```sh
 npx wrangler login
-npx wrangler pages project create pureqoin --production-branch main
-npx wrangler pages deploy public --project-name pureqoin
+npx wrangler d1 migrations apply pureqoin-newsletter --remote   # only when migrations/ changed
+npx wrangler deploy
 ```
-then attach the custom domain in the dashboard (Pages project → Custom domains).
+
+## Newsletter
+
+- `POST /api/subscribe`: email + Turnstile token. Stored in the D1 database
+  `pureqoin-newsletter`; a `stats` row keeps the count.
+- `GET /api/subscribers`: public count, cached 30 s. The page shows the number
+  only from 25 real subscribers; below that it shows a "be one of the first" line.
+- `/unsubscribe?t=…`: confirm page, then deletes the address.
+- Secret `TURNSTILE_SECRET` is set with `npx wrangler secret put TURNSTILE_SECRET`
+  and never committed. Subscriber addresses live only in D1: never export them
+  into this repository.
 
 ## Keeping it honest
 

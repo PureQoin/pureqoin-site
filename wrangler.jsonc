@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // pureqoin.com: Worker with static assets. public/ is served as-is (with
+  // public/_headers); the Worker in src/ runs only for the newsletter routes.
+  "name": "pureqoin-site",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/unsubscribe"]
+  },
+  "routes": [{ "pattern": "pureqoin.com", "custom_domain": true }],
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pureqoin-newsletter",
+      "database_id": "9d11e1cf-30f0-497d-8fd9-3988eba05273",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true, "head_sampling_rate": 1 }
+  // Secret (not in this file): TURNSTILE_SECRET, set with `wrangler secret put TURNSTILE_SECRET`.
+}

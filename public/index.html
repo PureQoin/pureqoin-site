@@ -205,6 +205,34 @@ details .in p{margin-bottom:10px}
 @media(max-width:900px){.goals{grid-template-columns:minmax(0,1fr)}.split,.ghead{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.planes{grid-template-columns:minmax(0,1fr)}.planes>div+div{border-left:0;border-top:1px solid var(--rule)}}
 @media(max-width:600px){nav .links{font-size:14px;gap:2px 14px}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:300px}table{font-size:14px}th,td{padding:8px 8px 8px 0}}
+/* Newsletter: nav button, hero link, signup band */
+.navcta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;background:var(--acc);color:#0d0d0e;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+@media(hover:hover){.navcta:hover{background:#ff7a3d}.subform button:hover{background:#ff7a3d}}
+.sub{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 64px;align-items:center}
+.sub .lede{margin-top:0}
+.count{margin:22px 0 0;font-size:17px;color:var(--mute);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.count[hidden],.count b[hidden]{display:none}
+.count b{font-size:clamp(34px,4vw,48px);line-height:1;color:var(--acc);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.subform{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:clamp(18px,2.4vw,28px)}
+.subform label{display:block;font-weight:500;margin-bottom:8px}
+.subform .row{display:flex;gap:10px}
+.subform input[type=email]{flex:1;min-height:50px;padding:0 14px;border-radius:8px;border:1.5px solid var(--rule);background:#0d0d0e;color:#ececee;font:16px Geist,ui-sans-serif,system-ui,sans-serif}
+.subform input[type=email]::placeholder{color:#7b7e86}
+.subform input[type=email]:focus{outline:3px solid var(--acc);outline-offset:1px;border-color:transparent}
+.subform input[aria-invalid=true]{border-color:#ff7a3d}
+.subform button{min-height:50px;padding:0 24px;border-radius:8px;border:0;background:var(--acc);color:#0d0d0e;font:600 16px Geist,ui-sans-serif,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.subform button[disabled]{opacity:.7;cursor:progress}
+.subform .ts{margin-top:10px}
+.subform .msg{margin:0;font-size:15px}
+.subform .msg:not(:empty){margin-top:10px}
+.subform .msg.err{color:#ff9a6b}
+.subform .fine{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.subform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:left}
+.done h3{font-size:24px;margin-bottom:6px}
+.done p{color:var(--mute);margin:0}
+@media(max-width:900px){.sub{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){html{scroll-padding-top:104px}.subform .row{flex-direction:column}.subform button{width:100%}nav .wrap{row-gap:2px;padding-bottom:4px}.brand{order:0}.navcta{order:1;min-height:38px;padding:0 14px;font-size:14px}nav .links{order:2;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;white-space:nowrap;padding:8px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -213,6 +241,7 @@ details .in p{margin-bottom:10px}
   <div class="wrap">
     <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><circle cx="15" cy="15" r="8" fill="none" stroke="var(--bg)" stroke-width="3"/><path d="M19 19l6 6" stroke="#ff4f00" stroke-width="3.5" stroke-linecap="round"/></svg>PureQoin</a>
     <div class="links"><a href="#goals">Goals</a><a href="#wallet">Wallet guide</a><a href="#goal-1">1 · Crypto</a><a href="#goal-2">2 · Mining</a><a href="#goal-3">3 · Payments</a><a href="#proofs">Proofs</a><a href="#green">Green</a><a href="#start">Start</a><a href="#faq">FAQ</a><a href="https://github.com/PureQoin">GitHub</a></div>
+    <a class="navcta" href="#updates">Get updates</a>
   </div>
 </nav>
 
@@ -231,7 +260,7 @@ details .in p{margin-bottom:10px}
     </div>
     <div class="under">
       <p>The three goals, what each one has shown so far, and what comes next. No sound needed; every number in it comes from the published results.</p>
-      <div class="btns"><a class="btn solid" href="#goals">See the three goals</a><a class="btn" href="#wallet">Try a wallet</a><a class="btn" href="https://github.com/PureQoin">GitHub</a></div>
+      <div class="btns"><a class="btn solid" href="#goals">See the three goals</a><a class="btn" href="#wallet">Try a wallet</a><a class="btn" href="#updates">Get updates</a><a class="btn" href="https://github.com/PureQoin">GitHub</a></div>
     </div>
     <details class="transcript" id="video-transcript"><summary>Read the video as text</summary>
       <p><b>The problem.</b> Every crypto coin is protected by a digital signature. A large quantum computer could forge it: Shor's algorithm breaks the elliptic-curve signatures used by Bitcoin and Ethereum.</p>
@@ -631,6 +660,33 @@ RUN_ID=mine VALS=4 WANS=0/0 RATES="100 1000" DUR=60 make benchmark</pre><button 
   </div>
 </section>
 
+<section class="band dark" id="updates" aria-labelledby="updates-h">
+  <div class="wrap">
+    <div class="sub">
+      <div>
+        <span class="k">Newsletter</span>
+        <h2 id="updates-h">Follow the build</h2>
+        <p class="lede">One short email when a milestone lands: the public test network opening, new benchmark results, an outside audit. A few emails a year. No hype, no token sale.</p>
+        <p class="count" id="subCount" aria-live="polite" hidden><b id="subN"></b><span id="subL"></span></p>
+      </div>
+      <div id="subBox">
+        <form class="subform" id="subForm" novalidate>
+          <label for="subEmail">Your email address</label>
+          <div class="row">
+            <input id="subEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@example.com" required aria-describedby="subMsg subFine">
+            <button type="submit" id="subBtn">Subscribe</button>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="subWeb">Leave this field empty</label><input id="subWeb" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="ts" id="subTs"></div>
+          <p class="msg" id="subMsg" role="status" aria-live="polite"></p>
+          <p class="fine" id="subFine">We store only your address and the sign-up date, and never share them. Every email has a one-click unsubscribe link. Spam protection by Cloudflare Turnstile.</p>
+          <noscript><p class="fine">Signing up needs JavaScript for the spam check. You can also follow <a href="https://github.com/PureQoin/pureqoin">the repository on GitHub</a>.</p></noscript>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="faq">
   <div class="wrap">
     <div class="grid2">
@@ -813,6 +869,77 @@ document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()
   try{await navigator.clipboard.writeText(t);b.textContent="Copied";}catch(e){b.textContent="Select and copy";}
   setTimeout(()=>{b.textContent="Copy";},1600);
 }));
+}
+
+// Newsletter: live counter, lazy-loaded Turnstile, signup.
+{
+const form=document.getElementById("subForm"), email=document.getElementById("subEmail"), btn=document.getElementById("subBtn"),
+  msg=document.getElementById("subMsg"), web=document.getElementById("subWeb"), box=document.getElementById("subBox"),
+  cBox=document.getElementById("subCount"), cN=document.getElementById("subN"), cL=document.getElementById("subL");
+const local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const SITEKEY=local?"1x00000000000000000000AA":"0x4AAAAAAGnEeUCWj_GneoIf";
+const SHOW_FROM=25;
+const showCount=n=>{
+  if(typeof n!=="number"||n<0)return;
+  cBox.hidden=false;
+  // The number appears from SHOW_FROM real subscribers; below that, no number.
+  if(n<SHOW_FROM){cN.textContent="";cN.hidden=true;cL.textContent="Be one of the first to follow the build.";return;}
+  cN.hidden=false;cN.textContent=n.toLocaleString("en");cL.textContent=n===1?"person follows the build":"people follow the build";
+};
+let tsState="idle", widget=null, token=null, waiters=[], interactive=false, pending=false;
+const settle=t=>{token=t;const w=waiters;waiters=[];w.forEach(f=>f(t));};
+function loadTs(){
+  if(tsState!=="idle")return; tsState="loading";
+  window.onPqnTs=()=>{
+    tsState="ready";
+    widget=turnstile.render("#subTs",{sitekey:SITEKEY,action:"subscribe",appearance:"interaction-only",size:"flexible",theme:"dark",
+      "refresh-expired":"auto",callback:t=>{interactive=false;if(pending)say("Thanks. Subscribing…");settle(t);},
+      "before-interactive-callback":()=>{interactive=true;if(pending)say("One more step: tick “Verify you are human” above. We will subscribe you right after.");},"expired-callback":()=>{token=null;},
+      "error-callback":()=>{token=null;say("The spam check could not load. Check your connection or turn off content blockers for this site, then try again.",true);settle(null);return true;}});
+  };
+  const sc=document.createElement("script");
+  sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onPqnTs"; sc.async=true; sc.defer=true;
+  sc.onerror=()=>{tsState="idle";say("The spam check could not load. Check your connection or turn off content blockers for this site, then try again.",true);settle(null);};
+  document.head.appendChild(sc);
+}
+// Waits for the Turnstile token. Gives up after 25 s only if no checkbox is showing:
+// a visitor asked to tick the box gets as long as they need.
+const getToken=()=>token?Promise.resolve(token):new Promise(res=>{waiters.push(res);loadTs();const tick=()=>{if(!waiters.includes(res))return;if(interactive){setTimeout(tick,5000);return;}waiters=waiters.filter(f=>f!==res);res(token);};setTimeout(tick,25000);});
+function say(t,err){msg.textContent=t;msg.classList.toggle("err",!!err);}
+let counted=false;
+const near=()=>{loadTs();if(!counted){counted=true;fetch("/api/subscribers").then(r=>r.ok?r.json():null).then(d=>d&&showCount(d.count)).catch(()=>{});}};
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near();io.disconnect();}},{rootMargin:"900px 0px"});
+  io.observe(form);
+}else near();
+email.addEventListener("focus",near);
+document.querySelectorAll('a[href="#updates"]').forEach(a=>a.addEventListener("click",()=>{near();setTimeout(()=>email.focus({preventScroll:true}),450);}));
+email.addEventListener("input",()=>{if(email.getAttribute("aria-invalid")){email.removeAttribute("aria-invalid");say("");}});
+form.addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const v=email.value.trim();
+  if(!v||!email.checkValidity()||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+    email.setAttribute("aria-invalid","true");say("Enter a valid email address, like name@example.com.",true);email.focus();return;
+  }
+  btn.disabled=true;const label=btn.textContent;btn.textContent="Subscribing…";
+  if(!token)say(interactive?"One more step: tick “Verify you are human” above. We will subscribe you right after.":"Running a quick spam check…");
+  pending=true;const t=await getToken();pending=false;
+  if(!t){btn.disabled=false;btn.textContent=label;if(!msg.classList.contains("err"))say("The spam check did not finish. Please try again.",true);return;}
+  try{
+    const r=await fetch("/api/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:v,token:t,website:web.value})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.ok){
+      showCount(d.count);
+      box.innerHTML='<div class="subform done" tabindex="-1" id="subDone"><h3>You are on the list</h3><p>Thanks for following the build. The next email comes when the next milestone lands.</p></div>';
+      document.getElementById("subDone").focus();
+      return;
+    }
+    if(d.field==="email"){email.setAttribute("aria-invalid","true");email.focus();}
+    say(d.error||"Something went wrong. Please try again.",true);
+  }catch{say("Could not reach the server. Check your connection and try again.",true);}
+  token=null;if(widget!==null&&window.turnstile)turnstile.reset(widget);
+  btn.disabled=false;btn.textContent=label;
+});
 }
 </script>
 </body>
